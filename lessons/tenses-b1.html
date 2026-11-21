@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenses Practice: Present, Past, Future (B1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8fc; --card:#ffffff; --ink:#1f2433; --muted:#6b7280;
+    --line:#e3e6ef; --accent:#4f6bed; --accent-soft:#eef1fe;
+    --ok:#16a34a; --ok-soft:#e8f7ee; --bad:#dc2626; --bad-soft:#fdecec;
+    --reveal:#b45309; --reveal-soft:#fff6e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.9}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 80px}
+  .back{color:var(--accent);text-decoration:none;font-weight:700;font-size:15px}
+  header h1{margin:6px 0 4px;font-size:28px;font-weight:800}
+  header p{margin:0;color:var(--muted)}
+  .sync{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;margin-top:10px}
+  #syst{color:var(--muted)}
+  #sydone{display:none;color:var(--ok);font-weight:700}
+  #tcom{display:none;margin-top:10px;background:var(--reveal-soft);border:1px solid #f5d79e;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+  .toolbar{position:sticky;top:0;z-index:5;background:rgba(247,248,252,.95);backdrop-filter:blur(6px);
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;margin:14px 0 6px;border-bottom:1px solid var(--line)}
+  .toolbar .score{margin-left:auto;font-weight:700;color:var(--accent)}
+  button{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);padding:7px 13px;cursor:pointer;transition:.15s}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{filter:brightness(1.07);color:#fff}
+  .teacher-badge{display:none;background:var(--reveal-soft);color:var(--reveal);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+  body.teacher .teacher-badge{display:inline-block}
+  section.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:22px;box-shadow:0 2px 10px rgba(30,40,80,.04)}
+  section.ex h2{margin:0 0 6px;font-size:21px}
+  .task{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55;margin-bottom:14px}
+  .ex-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+  .ex-actions .exscore{margin-left:auto;font-weight:700;color:var(--muted);font-size:15px}
+  ol.items{margin:0;padding-left:28px}
+  ol.items li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  ol.items li:last-child{border-bottom:none}
+  .dialog{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dialog:last-child{border-bottom:none}
+  .dialog .num{font-weight:800;color:var(--accent);margin-right:6px}
+  .line{display:block;padding-left:4px}
+  .sp{display:inline-block;width:24px;font-weight:800;color:var(--muted)}
+  .text h3{margin:18px 0 4px;font-size:18px}
+  .text h3:first-child{margin-top:0}
+  .text p{margin:0 0 6px;line-height:2.1}
+  .hint{color:var(--muted);font-style:italic;font-size:.92em}
+  .gap{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;vertical-align:baseline}
+  .gap input{font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);border:none;border-bottom:2px solid #b8bfd3;
+    background:#fbfcff;padding:1px 5px;min-width:70px;border-radius:5px 5px 0 0;outline:none;transition:.15s}
+  .gap input:focus{border-bottom-color:var(--accent);background:var(--accent-soft)}
+  .gap input.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:#14532d}
+  .gap input.bad{border-bottom-color:var(--bad);background:var(--bad-soft);color:#7f1d1d}
+  .gap input.revealed{border-bottom-color:var(--reveal);background:var(--reveal-soft);color:#78350f}
+  .gap input:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+  .tries{font-size:11px;font-weight:800;color:var(--bad);margin-left:2px}
+  .gap .key{display:none;border:none;background:none;padding:0 3px;font-size:14px;line-height:1;opacity:.55;cursor:pointer}
+  body.teacher .gap .key{display:inline}
+  .gap .key:hover{opacity:1}
+  .teacher-only{display:none}
+  body.teacher .teacher-only{display:inline-block}
+  .notes{margin:6px 0 4px}
+  .note{background:var(--reveal-soft);border-left:4px solid var(--reveal);border-radius:8px;padding:7px 12px;margin:6px 0;font-size:14.5px;line-height:1.5}
+  .note b{color:#78350f}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .legend .l-ok::before{background:var(--ok-soft);border:2px solid var(--ok)}
+  .legend .l-bad::before{background:var(--bad-soft);border:2px solid var(--bad)}
+  .legend .l-rev::before{background:var(--reveal-soft);border:2px solid var(--reveal)}
+  footer{margin-top:30px;font-size:12px;color:var(--muted)}
+  @media (max-width:600px){ body{font-size:16px} section.ex{padding:16px} .toolbar .score{margin-left:0;width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Мої уроки</a>
+  <header>
+    <h1>Tenses Practice: Present, Past, Future</h1>
+    <p>B1 · Present Simple / Continuous / Perfect / Perfect Continuous · Past Simple / Continuous · Future forms · Modals</p>
+  </header>
+  <div class="sync">
+    <span id="syst">Завантаження…</span>
+    <button id="sysend">📨 Надіслати вчителю</button><span id="sydone">✓ Надіслано</span>
+  </div>
+  <div id="tcom"><b>💬 Коментар вчителя:</b><div id="tcomt"></div></div>
+
+  <div class="toolbar">
+    <span class="teacher-badge">Режим вчителя — не зберігається в базу</span>
+    <button class="primary" id="checkAll">Перевірити все</button>
+    <button class="teacher-only" id="revealAll">Показати всі відповіді</button>
+    <button id="resetAll">Очистити все</button>
+    <span class="score" id="totalScore"></span>
+  </div>
+  <div class="legend">
+    <span class="l-ok">правильно</span><span class="l-bad">помилка (є 3 спроби)</span><span class="l-rev">правильна відповідь + пояснення</span>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin:6px 0 0">Впиши відповідь і натисни <b>Enter</b> або «Перевірити». Після 3 неправильних спроб з'явиться правильна відповідь і пояснення.</p>
+
+  <div id="app"></div>
+  <footer>Valentyna Hordiienko · Middle Learning Architect</footer>
+</div>
+
+<script>
+/* ===== Rules (explanations) ===== */
+const R = {
+  PS_H:"<b>Present Simple</b> — звичка або регулярна дія. Маркери: usually, every day, always, twice a week.",
+  PS_F:"<b>Present Simple</b> — загальний факт або постійна ситуація (робота, місце проживання, закони природи).",
+  PS_ST:"<b>Present Simple</b> — дієслово стану (know, like, believe, understand, be) зазвичай не вживається в Continuous.",
+  PS_TT:"<b>Present Simple</b> — розклад транспорту / розклад подій, навіть коли йдеться про майбутнє.",
+  PS_NEV:"<b>Present Simple</b> — never тут означає «ніколи (як правило)», тобто звичку: she never uses.",
+  PC_N:"<b>Present Continuous</b> — дія відбувається прямо зараз. Маркери: now, right now, at the moment, Look!",
+  PC_T:"<b>Present Continuous</b> — тимчасова ситуація, не звичка. Маркери: today, this month, these days.",
+  PC_P:"<b>Present Continuous</b> — домовленість на майбутнє: є дата/час, квитки куплені, зустріч узгоджена.",
+  PP_R:"<b>Present Perfect</b> — дія в минулому, результат якої важливий зараз (без точного часу).",
+  PP_E:"<b>Present Perfect</b> — досвід у житті. Маркери: ever, never, the best/funniest … I have ever …",
+  PP_U:"<b>Present Perfect</b> — період ще не закінчився. Маркери: today, this week, so far, since then.",
+  PP_J:"<b>Present Perfect</b> — just / already / yet: щойно, вже, ще не.",
+  PP_S:"<b>Present Perfect</b> — дієслово стану (be, know) + for/since: тривалість до тепер. Continuous із ними не вживаємо.",
+  PPC:"<b>Present Perfect Continuous</b> — дія почалася в минулому і триває досі. Маркери: for, since, how long, all morning.",
+  PPC_R:"<b>Present Perfect Continuous</b> — тривала дія до тепер, яка пояснює видимий результат (dirty hands, tired).",
+  PAS:"<b>Past Simple</b> — завершена дія в минулому з конкретним часом. Маркери: yesterday, last…, ago, in 2015, when I arrived.",
+  PAS_SEQ:"<b>Past Simple</b> — коротка завершена дія або послідовність дій у минулому (або дія, що «перебила» процес).",
+  PAC:"<b>Past Continuous</b> — процес у минулому, на фоні якого сталася інша дія (when / while).",
+  PAC_T:"<b>Past Continuous</b> — процес у конкретний момент у минулому (at 10 p.m. last night).",
+  W_D:"<b>will</b> — спонтанне рішення або пропозиція допомогти в момент мовлення (OK, I'll…; Don't worry, I'll…).",
+  W_P:"<b>will</b> — прогноз-думка (I think, probably, I don't know if) або обіцянка (I promise).",
+  W_C:"<b>will</b> — наслідок в умовному реченні: If the answer is yes, I will…",
+  GT_E:"<b>be going to</b> — прогноз на основі того, що ми бачимо зараз (black clouds, the ladder is moving).",
+  GT_I:"<b>be going to</b> — намір, рішення, прийняте заздалегідь.",
+  MOD:"<b>Модальне дієслово + інфінітив без to</b>: should take, must see, might order, can pay.",
+  MOD_C:"<b>could</b> — минула форма can: at first I could run only…",
+  Q_PS:"<b>Present Simple, питання</b>: Do/Does + підмет + дієслово. Маркер: usually / розклад.",
+  Q_PC:"<b>Present Continuous, питання</b>: Am/Is/Are + підмет + V-ing — дія зараз або план."
+};
+
+/* Gaps: {answer|alternative#RULE}. Hints in (brackets). */
+const EX = [
+ { id:"ex1", title:"Exercise 1. Sentences", kind:"list",
+   task:"Розкрий дужки, поставивши дієслово у правильну форму: Present Simple, Present Continuous, Past Simple, Past Continuous, Present Perfect, Present Perfect Continuous або майбутній час (will, going to, Present Continuous для планів, модальні дієслова). У кожному реченні — різні часи, тож звертай увагу на маркери часу та контекст.",
+   items:[
+    "I usually {drink#PS_H} (drink) coffee in the morning, but today I {am drinking|drank#PC_T} (drink) tea because my coffee machine {broke#PAS} (break) last night.",
+    "Tom {has been living|has lived#PPC} (live) in Milan for three years now. Before that, he {lived#PAS} (live) in Kyiv for ten years.",
+    "When I {came#PAS_SEQ} (come) home yesterday, my cat {was sleeping#PAC} (sleep) on my laptop. Again.",
+    "Look at those black clouds! It {is going to rain#GT_E} (rain). You {should take#MOD} (should / take) an umbrella.",
+    "I {have been waiting#PPC} (wait) for this bus for 40 minutes! I {have never been#PP_E} (never / be) so late in my life.",
+    "My brother {met#PAS} (meet) his wife in 2015. They {have been#PP_S} (be) married for eight years now.",
+    "My hands are dirty because I {have been fixing#PPC_R} (fix) my bike all morning, and I still {haven't finished#PP_J} (not / finish).",
+    "Don't worry, I {will help#W_D} (help) you with the boxes. I {am not doing#PC_N} (not / do) anything important right now anyway.",
+    "We {are flying#PC_P} (fly) to Lisbon on Friday — we {have already booked#PP_J} (already / book) the tickets and the hotel.",
+    "While my mum {was cooking#PAC} (cook) dinner, my dad {stole#PAS_SEQ} (steal) a piece of cake and {ran#PAS_SEQ} (run) away.",
+    "Anna {works#PS_F} (work) as a teacher, but this month she {is working#PC_T} (work) at a summer camp.",
+    "I {started#PAS} (start) learning English five years ago, and I {have been learning#PPC} (learn) it ever since.",
+    "Water {boils#PS_F} (boil) at 100 degrees. Quick, turn off the stove — the water {is boiling#PC_N} (boil)!",
+    "The phone is ringing? OK, I {will answer#W_D} (answer) it. It's probably my boss — he {has called#PP_U} (call) me three times today.",
+    "You {must see#MOD} (must / see) this film! It's the funniest film I {have ever watched#PP_E} (ever / watch).",
+    "Last summer we {went#PAS} (go) camping. On the first night, while we {were sitting#PAC} (sit) by the fire, a huge animal {appeared#PAS_SEQ} (appear) from the trees. It was a dog.",
+    "I {have been cleaning#PPC} (clean) the flat since 8 a.m. Tonight I definitely {won't cook|am not going to cook|am not cooking#GT_I} (not / cook) — I {might order#MOD} (might / order) a pizza.",
+    "What time {does#PS_TT} the train {leave#PS_TT} (leave) tomorrow? I {am meeting#PC_P} (meet) Anna at the station at 9.",
+    "{Have#PP_E} you {ever tried#PP_E} (ever / try) sushi? — Yes, I {tried#PAS} (try) it in Tokyo last year, and I {hated#PAS} (hate) it!",
+    "My grandma {doesn't like#PS_ST} (not / like) smartphones, but she {has just sent#PP_J} (just / send) me her first emoji. I {am going to call|will call#GT_I} (call) her tonight to congratulate her."
+   ]},
+ { id:"ex2", title:"Exercise 2. Dialogues", kind:"dialogs",
+   task:"Прочитай короткі діалоги й розкрий дужки. Подумай: це звичка, дія зараз, завершена дія в минулому, процес у минулому, досвід або результат, тривалість до теперішнього моменту, чи план / рішення / прогноз?",
+   items:[
+    [["A","What {are#Q_PC} you {doing#Q_PC} (do)?"],["B","I {am trying#PC_N} (try) to teach my dog to say \"hello\". He {hasn't understood#PP_J} (not / understand) me yet."]],
+    [["A","{Have#PP_R} you {seen#PP_R} (see) my keys?"],["B","Yes, you {left#PAS} (leave) them in the fridge yesterday. Again."]],
+    [["A","How long {have#PP_S} you {known#PP_S} (know) Mark?"],["B","We {met#PAS} (meet) at university, so... about ten years."]],
+    [["A","Why {are#Q_PC} you {laughing#Q_PC} (laugh)?"],["B","My son {has just told#PP_J} (just / tell) me a joke. He {tells#PS_H} (tell) the same joke every day, but it's still funny."]],
+    [["A","What {were#PAC_T} you {doing#PAC_T} (do) at 10 p.m. last night? I {called#PAS} (call) you three times!"],["B","Sorry, I {was watching#PAC_T} (watch) a horror film with headphones on."]],
+    [["A","I {am#PS_ST} (be) so hungry!"],["B","Don't worry, I {will make#W_D} (make) you a sandwich."]],
+    [["A","{Are#Q_PC} you {going#Q_PC} (go) to Maria's party on Saturday?"],["B","Of course! I {have already bought#PP_J} (already / buy) her a present."]],
+    [["A","You look tired."],["B","I {have been working#PPC_R} (work) on this report since morning, and my computer {has crashed#PP_U} (crash) twice today."]],
+    [["A","When {did#PAS} you {move#PAS} (move) to Italy?"],["B","In 2022. At first I {didn't speak#PAS} (not / speak) any Italian."]],
+    [["A","Can I talk to Olga, please?"],["B","Sorry, she {is having#PC_N} (have) a shower right now. She {will call#W_P} (call) you back in ten minutes."]],
+    [["A","What are your plans for the summer?"],["B","We {are visiting|are going to visit#PC_P} (visit) my parents in July — the tickets are booked. After that we {might go#MOD} (might / go) to the sea."]],
+    [["A","Oh no, I {have forgotten|forgot#PP_R} (forget) my wallet!"],["B","No problem, I {will pay#W_D} (pay). You {can pay#MOD} (can / pay) next time."]],
+    [["A","{Does#Q_PS} your husband {cook#Q_PS} (cook)?"],["B","Not usually. Once he {cooked#PAS_SEQ} (cook) pasta and the fire alarm {went#PAS_SEQ} (go) off."]],
+    [["A","Your English is really good!"],["B","Thanks! I {take#PS_H} (take) lessons twice a week, and I {have been watching#PPC} (watch) series in English since January."]],
+    [["A","Why is the floor so wet?"],["B","It {was raining#PAC} (rain) when I {came#PAS_SEQ} (come) in, and the dog {followed#PAS_SEQ} (follow) me."]],
+    [["A","I {am thinking|have been thinking#PC_T} (think) about changing my job."],["B","Really? You {should talk#MOD} (should / talk) to your boss first."]],
+    [["A","{Have#PP_J} you {finished#PP_J} (finish) the book I gave you?"],["B","Not yet. I {read|have been reading#PS_H} (read) it every night, but I always {fall#PS_H} (fall) asleep after two pages."]],
+    [["A","Look at that man on the ladder! It's moving! He {is going to fall#GT_E} (fall)!"],["B","Someone {should help#MOD} (should / help) him! I {will hold#W_D} (hold) the ladder."]],
+    [["A","How was your job interview?"],["B","Terrible. While I {was talking#PAC} (talk) about my strengths, I {spilled|spilt#PAS_SEQ} (spill) coffee on the manager."]],
+    [["A","How many cups of coffee {have#PP_U} you {drunk#PP_U} (drink) today?"],["B","Only five. But it {is#PS_ST} (be) only 11 a.m. I {will stop#W_P} (stop) tomorrow, I promise."]]
+   ]},
+ { id:"ex3", title:"Exercise 3. Texts", kind:"texts",
+   task:"Прочитай тексти та розкрий дужки. У кожному тексті є всі часи, які ми вивчали, тож уважно стеж за контекстом: що відбувається зараз, що вже сталося, що тривало в минулому, а що ще тільки буде.",
+   items:[
+    ["Text 1. A New Life in Barcelona",
+     "My name is Kate, and I {have been living|have lived#PPC} (live) in Barcelona for two years now. I {moved#PAS} (move) here in 2024 because my company {offered#PAS} (offer) me a job. On my first day, while I {was looking#PAC} (look) for my office, I {got#PAS_SEQ} (get) lost and {ended#PAS_SEQ} (end) up on the beach. Not a bad mistake! Now I {know#PS_ST} (know) the city quite well, and I usually {cycle#PS_H} (cycle) to work. This month, though, I {am taking#PC_T} (take) the metro because my bike is broken. I {have been learning#PPC} (learn) Spanish since I arrived, but I still {don't understand#PS_ST} (not / understand) people when they speak fast. Next spring I {am taking|am going to take#PC_P} (take) an official Spanish exam — I've already registered. I think I {will pass#W_P} (pass) it, but I {must practise|must practice#MOD} (must / practise) more."],
+    ["Text 2. The Chicken Ringtone",
+     "Last Monday I {had#PAS} (have) my first job interview in English. I {was#PAS} (be) so nervous that I {didn't sleep#PAS} (not / sleep) the night before. When I {arrived#PAS_SEQ} (arrive), three people {were waiting#PAC} (wait) for me in a big room. The manager {asked#PAS_SEQ} (ask): \"How long {have#PPC} you {been working#PPC} (work) in marketing?\" I {answered#PAS_SEQ} (answer): \"For six years, and I {have led#PP_U} (lead) ten projects so far.\" Everything {went#PAS} (go) well until my phone {started#PAS_SEQ} (start) ringing. My ringtone is a very loud chicken. Everyone {laughed#PAS_SEQ} (laugh). Now I {am waiting#PC_N} (wait) for their answer. They {are going to call|will call|are calling#GT_I} (call) me on Friday — they said so. If the answer is yes, I {will buy#W_C} (buy) a cake for the whole family. And I {will change#W_P} (change) my ringtone, I promise."],
+    ["Text 3. Grandma, the Internet Star",
+     "Every Sunday my whole family {has#PS_H} (have) lunch at my grandma's house. She {has been cooking|has cooked#PPC} (cook) for us for over forty years, and she never {uses#PS_NEV} (use) a recipe. Last Sunday was special. While Grandma {was making#PAC} (make) her famous soup, my little nephew {found#PAS_SEQ} (find) her phone and {posted#PAS_SEQ} (post) a photo of her cat on her Facebook page. Since then, the photo {has got|has gotten#PP_U} (get) 2,000 likes! Grandma {doesn't understand#PS_ST} (not / understand) what is happening, but she clearly {is enjoying|enjoys#PC_T} (enjoy) the attention. Right now she {is sitting#PC_N} (sit) on the sofa and {reading|is reading#PC_N} (read) the comments with a magnifying glass. My mum thinks Grandma {will become|is going to become#W_P} (become) a real influencer soon. Next Sunday we {are going to teach|are teaching#GT_I} (teach) her how to make videos — we've already planned everything."],
+    ["Text 4. From the School Toilet to the Half-Marathon",
+     "I {have never been#PP_E} (never / be) a sporty person. At school I always {hid#PAS} (hide) in the toilet during PE lessons. But two years ago my friend {persuaded#PAS} (persuade) me to start running. At first I {could run#MOD_C} (can / run) only one kilometre. Now I {run#PS_H} (run) three times a week, and I {have lost#PP_R} (lose) five kilos. The race is tomorrow, so today I {am preparing#PC_T} (prepare) for my first half-marathon. As I write this, my friend {is putting#PC_N} (put) energy bars in my bag. Last month, while we {were training#PAC} (train) in the park, an angry goose {chased#PAS_SEQ} (chase) us, and we {ran#PAS_SEQ} (run) our fastest kilometre ever! I don't know if I {will finish#W_P} (finish) the race tomorrow, but I {will try|am going to try#W_P} (try). And after that, I {am going to sleep|will sleep#GT_I} (sleep) for a week."],
+    ["Text 5. Chef Max",
+     "My friend Max {watches#PS_H} (watch) cooking shows every evening, and he {believes#PS_ST} (believe) he is a professional chef. Last Saturday he {invited#PAS} (invite) us for dinner. When we {arrived#PAS_SEQ} (arrive), black smoke {was coming#PAC} (come) out of the kitchen window. \"Don't worry,\" Max said, \"it's a special technique.\" We {ate#PAS} (eat) burnt pizza while he {was explaining|explained#PAC} (explain) that it was \"Italian style\". Since that evening, none of us {has accepted|have accepted#PP_U} (accept) his invitations. But Max {hasn't given#PP_R} (not / give) up. At the moment he {is practising|is practicing#PC_N} (practise) making sushi. He says he {is going to open|will open|is opening#GT_I} (open) his own restaurant next year. I think we {should bring#MOD} (should / bring) a fire extinguisher next time. Or maybe we {will order#W_P} (order) a pizza before we go."]
+   ]}
+];
+
+/* ===== Config ===== */
+const SB_URL="https://zuegojpfhgigsvyrnymt.supabase.co",SB_KEY="sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng";
+const LESSON="GE B1 Tenses Practice: Present, Past, Future";
+const CODE=""; /* ← код Марії з адмінки (admin_add_student) */
+const MAX_TRIES=3;
+const TEACHER = location.hash === "#teacher";
+if(TEACHER) document.body.classList.add("teacher");
+
+const $=id=>document.getElementById(id);
+const rpc=(f,b)=>fetch(SB_URL+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null});
+const LKEY="ge:"+LESSON+":"+(TEACHER?"teacher":(CODE||"preview"));
+
+/* state: id -> {v, t (wrong tries), s (status: ok|bad|rev), last} */
+let S = {};
+let ready=false, submitted=false, timer=null;
+
+function norm(s){
+  s = (s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim();
+  [[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"can not"],[/\bcannot\b/g,"can not"],
+   [/n't\b/g," not"],[/'m\b/g," am"],[/'re\b/g," are"],[/'ve\b/g," have"],[/'ll\b/g," will"],[/'d\b/g," would"]]
+   .forEach(([r,v])=> s = s.replace(r,v));
+  return s.replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+}
+
+const gapsByEx = {}; let gapCounter = 0;
+
+function renderSentence(str, exId, notesBox){
+  const frag = document.createDocumentFragment();
+  const re = /\{([^}]+)\}|\(([^)]+)\)/g;
+  let last = 0, m;
+  while((m = re.exec(str))){
+    if(m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+    if(m[1] !== undefined){
+      const [ansPart, rule] = m[1].split("#");
+      const answers = ansPart.split("|");
+      const id = exId + "-" + (gapCounter++);
+      const wrap = document.createElement("span"); wrap.className = "gap";
+      const inp = document.createElement("input");
+      inp.type="text"; inp.autocomplete="off"; inp.spellcheck=false; inp.setAttribute("aria-label","answer");
+      inp.dataset.min = Math.max(6, Math.max(...answers.map(a=>a.length)) + 2);
+      const tries = document.createElement("span"); tries.className="tries";
+      const key = document.createElement("button"); key.className="key"; key.type="button"; key.textContent="💡"; key.title="Вставити відповідь";
+      const g = {id, inp, tries, answers, rule, notesBox, note:null};
+      inp.addEventListener("input", ()=>{
+        const st = S[g.id] || (S[g.id] = {t:0});
+        st.v = inp.value; if(st.s !== "rev"){ st.s = null; inp.classList.remove("ok","bad"); }
+        autosize(inp); later();
+      });
+      inp.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); checkOne(g); later(); focusNext(inp);} });
+      key.addEventListener("click", ()=>{ reveal(g, true); later(); });
+      wrap.append(inp, tries, key);
+      frag.appendChild(wrap);
+      (gapsByEx[exId] = gapsByEx[exId] || []).push(g);
+    } else {
+      const h = document.createElement("span"); h.className="hint"; h.textContent="("+m[2]+")";
+      frag.appendChild(h);
+    }
+    last = re.lastIndex;
+  }
+  if(last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+  return frag;
+}
+
+function autosize(inp){ inp.style.width = (Math.max(parseInt(inp.dataset.min||6),(inp.value||"").length+1)*0.62)+"em"; }
+function focusNext(inp){ const all=[...document.querySelectorAll(".gap input:not(:disabled)")]; const i=all.indexOf(inp); if(all[i+1]) all[i+1].focus(); }
+
+function showNote(g, wrongTyped){
+  if(g.note) return;
+  const n = document.createElement("div"); n.className="note";
+  const alt = g.answers.length>1 ? ` <span style="color:var(--muted)">(також правильно: ${g.answers.slice(1).join(" / ")})</span>` : "";
+  const wrong = wrongTyped ? ` <span style="color:var(--bad)">— не «${esc(wrongTyped)}»</span>` : "";
+  n.innerHTML = `✅ <b>${esc(g.answers[0])}</b>${alt}${wrong}<br>${R[g.rule]||""}`;
+  g.notesBox.appendChild(n); g.note = n;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function paint(g){
+  const st = S[g.id] || {t:0};
+  g.inp.classList.remove("ok","bad","revealed");
+  if(st.s==="ok") g.inp.classList.add("ok");
+  if(st.s==="bad") g.inp.classList.add("bad");
+  if(st.s==="rev") g.inp.classList.add("revealed");
+  g.inp.disabled = st.s==="ok" || st.s==="rev";
+  g.tries.textContent = (st.s==="bad" && st.t>0 && st.t<MAX_TRIES) ? st.t+"/"+MAX_TRIES : "";
+}
+
+function reveal(g, byTeacher){
+  const st = S[g.id] || (S[g.id] = {t:0});
+  const typed = byTeacher ? "" : (st.lastRaw||st.last);
+  st.v = g.answers[0]; st.s = "rev"; if(byTeacher) st.k = 1;
+  g.inp.value = st.v; autosize(g.inp); paint(g); showNote(g, typed);
+}
+
+function checkOne(g){
+  const st = S[g.id] || (S[g.id] = {t:0});
+  if(st.s==="ok"||st.s==="rev") return st.s==="ok";
+  const v = norm(g.inp.value);
+  if(!v){ st.s=null; paint(g); return false; }
+  if(g.answers.some(a=>norm(a)===v)){ st.s="ok"; st.v=g.inp.value; paint(g); return true; }
+  if(st.last !== v){ st.t = (st.t||0)+1; st.last = v; }   /* same wrong answer twice = one try */
+  st.s="bad"; st.v=g.inp.value;
+  if(st.t >= MAX_TRIES){ st.lastRaw=g.inp.value; reveal(g,false); return false; }
+  paint(g); return false;
+}
+
+function exScore(exId){ const gs=gapsByEx[exId]; return [gs.filter(g=>(S[g.id]||{}).s==="ok").length, gs.length]; }
+function checkEx(exId){
+  gapsByEx[exId].forEach(checkOne);
+  const [ok,t]=exScore(exId); $(exId+"-score").textContent = ok+" / "+t; later();
+}
+function resetEx(exId){
+  gapsByEx[exId].forEach(g=>{ delete S[g.id]; g.inp.value=""; g.inp.disabled=false; autosize(g.inp); paint(g); if(g.note){g.note.remove(); g.note=null;} });
+  $(exId+"-score").textContent=""; $("totalScore").textContent=""; later();
+}
+
+/* ===== Render ===== */
+const app = $("app");
+EX.forEach(ex=>{
+  const s = document.createElement("section"); s.className="ex"; s.id=ex.id;
+  s.innerHTML = `<h2>${ex.title}</h2><div class="task">${ex.task}</div>
+    <div class="ex-actions"><button class="primary" data-act="check">Перевірити</button>
+    <button class="teacher-only" data-act="reveal">Показати відповіді</button>
+    <button data-act="reset">Очистити</button><span class="exscore" id="${ex.id}-score"></span></div>`;
+  let body;
+  if(ex.kind==="list"){
+    body=document.createElement("ol"); body.className="items";
+    ex.items.forEach(t=>{ const li=document.createElement("li"); const nb=document.createElement("div"); nb.className="notes";
+      li.appendChild(renderSentence(t, ex.id, nb)); li.appendChild(nb); body.appendChild(li); });
+  } else if(ex.kind==="dialogs"){
+    body=document.createElement("div");
+    ex.items.forEach((d,i)=>{ const box=document.createElement("div"); box.className="dialog";
+      const n=document.createElement("span"); n.className="num"; n.textContent=(i+1)+"."; box.appendChild(n);
+      const nb=document.createElement("div"); nb.className="notes";
+      d.forEach(([sp,t])=>{ const line=document.createElement("span"); line.className="line";
+        const k=document.createElement("span"); k.className="sp"; k.textContent=sp+":"; line.appendChild(k);
+        line.appendChild(renderSentence(t, ex.id, nb)); box.appendChild(line); });
+      box.appendChild(nb); body.appendChild(box); });
+  } else {
+    body=document.createElement("div"); body.className="text";
+    ex.items.forEach(([title,t])=>{ const h=document.createElement("h3"); h.textContent=title;
+      const p=document.createElement("p"); const nb=document.createElement("div"); nb.className="notes";
+      p.appendChild(renderSentence(t, ex.id, nb)); body.append(h,p,nb); });
+  }
+  s.appendChild(body);
+  s.querySelector('[data-act="check"]').onclick=()=>checkEx(ex.id);
+  s.querySelector('[data-act="reveal"]').onclick=()=>{ gapsByEx[ex.id].forEach(g=>{ if((S[g.id]||{}).s!=="ok") reveal(g,true); }); later(); };
+  s.querySelector('[data-act="reset"]').onclick=()=>resetEx(ex.id);
+  app.appendChild(s);
+});
+const ALL = Object.values(gapsByEx).flat();
+
+$("checkAll").onclick=()=>{ let ok=0,t=0; EX.forEach(ex=>{ checkEx(ex.id); const [a,b]=exScore(ex.id); ok+=a; t+=b; }); $("totalScore").textContent="Разом: "+ok+" / "+t; };
+$("revealAll").onclick=()=>{ ALL.forEach(g=>{ if((S[g.id]||{}).s!=="ok") reveal(g,true); }); later(); };
+$("resetAll").onclick=()=>EX.forEach(ex=>resetEx(ex.id));
+
+/* ===== Sync ===== */
+function st(t,c){ $("syst").textContent=t; $("syst").style.color=c||"var(--muted)"; }
+function scores(){
+  const o={}; let ok=0,tot=0,rev=0;
+  EX.forEach(ex=>{ const [a,b]=exScore(ex.id); o[ex.id]=a+"/"+b; ok+=a; tot+=b; });
+  ALL.forEach(g=>{ if((S[g.id]||{}).s==="rev") rev++; });
+  o.total=ok+"/"+tot; o.shown_after_3_tries=rev; return o;
+}
+function local(){ try{ localStorage.setItem(LKEY, JSON.stringify(S)); }catch(e){} }
+async function save(){
+  if(!ready) return; local();
+  if(TEACHER){ st("Режим вчителя — збережено лише на цьому пристрої."); return; }
+  if(!CODE){ st("Попередній перегляд — результати зберігаються лише на цьому пристрої."); return; }
+  try{ await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:S,p_score:scores(),p_submitted:submitted});
+       st("Збережено ✓ "+new Date().toLocaleTimeString().slice(0,5),"var(--ok)"); }
+  catch(e){ st("Немає інтернету — результати збережено на цьому пристрої.","var(--bad)"); }
+}
+function later(){ clearTimeout(timer); timer=setTimeout(save,900); }
+$("sysend").onclick=async()=>{ submitted=true; await save(); $("sydone").style.display="inline"; $("sysend").style.display="none"; };
+if(TEACHER){ $("sysend").style.display="none"; }
+
+function restore(a){
+  S = a || {};
+  ALL.forEach(g=>{ const s=S[g.id]; if(!s) return; g.inp.value=s.v||""; autosize(g.inp); paint(g);
+    if(s.s==="rev") showNote(g, s.k ? "" : (s.lastRaw||"")); });
+}
+
+(async()=>{
+  let a=null;
+  if(CODE && !TEACHER){ try{ const r=await rpc("get_my_hw",{p_code:CODE,p_lesson:LESSON}); const d=r&&r[0];
+    if(d){ if(d.answers&&Object.keys(d.answers).length) a=d.answers; submitted=!!d.submitted;
+      if(d.teacher_comment){ $("tcomt").textContent=d.teacher_comment; $("tcom").style.display="block"; } } }catch(e){} }
+  if(!a){ try{ a=JSON.parse(localStorage.getItem(LKEY)||"null"); }catch(e){} }
+  restore(a);
+  ALL.forEach(g=>autosize(g.inp));
+  if(submitted){ $("sydone").style.display="inline"; $("sysend").style.display="none"; }
+  ready=true;
+  st(TEACHER ? "Режим вчителя: 💡 вставляє відповідь, у базу нічого не йде."
+     : CODE ? (a ? "З поверненням! Твої відповіді завантажено." : "Відповіді зберігаються автоматично.")
+     : "Попередній перегляд — результати зберігаються лише на цьому пристрої.", (CODE&&!TEACHER)?"var(--ok)":"");
+})();
+</script>
+</body>
+</html>
