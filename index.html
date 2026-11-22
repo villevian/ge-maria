@@ -15,4 +15,4 @@ const PR={};
 function render(){document.getElementById("list").innerHTML=LESSONS.map(l=>{const p=PR[l.key];const s=p===undefined?'<span class="st">Не розпочато</span>':p?'<span class="st d">✓ Надіслано</span>':'<span class="st p">В процесі</span>';
  return `<a class="card ${l.href?"":"soon"}" href="${l.href||"#"}"><span class="ic">${l.icon}</span><div><h3>${l.title}</h3><p>${l.sub}</p></div>${s}</a>`}).join("")}
 render();if(CODE)fetch(SB_URL+"/rest/v1/rpc/get_my_progress",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_code:CODE})}).then(r=>r.json()).then(rows=>{(rows||[]).forEach(r=>PR[r.lesson]=!!r.submitted);render()}).catch(()=>{});
-</script></body></html>
+</script><script src="https://villevian.github.io/bp-admin/cabinet.js" data-code="b7c2101897d49e6c8bf00240733d7882" defer></script></body></html>
