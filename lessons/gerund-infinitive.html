@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,32 +98,32 @@
 <header>
   <div class="top">
     <div class="logo">r/</div>
-    <h1>r/GerundOrInfinitive<small>Отношения, драмы и глаголы</small></h1>
+    <h1>r/GerundOrInfinitive<small>Стосунки, драми й дієслова</small></h1>
     <div class="score" id="score">⬆ 0 karma</div>
   </div>
   <nav>
     <button data-v="cheat" class="on">📌 Шпаргалка</button>
-    <button data-v="drill">⚡ Быстрая сортировка</button>
-    <button data-v="posts">🔥 Reddit-драмы</button>
-    <button data-v="comments">💬 Комментарии</button>
+    <button data-v="drill">⚡ Швидке сортування</button>
+    <button data-v="posts">🔥 Reddit-драми</button>
+    <button data-v="comments">💬 Коментарі</button>
   </nav>
 <div id="syncbar" style="max-width:820px;margin:0 auto;padding:6px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px">
-<a href="../index.html" style="color:var(--or);text-decoration:none;font-weight:700">← Мои уроки</a><a href="grammar-gerund-infinitive.html" target="_blank" style="color:var(--to);text-decoration:none;font-weight:700">📖 Таблица</a><span id="syst" style="color:var(--muted)">Загрузка…</span>
-<button id="sysend" class="ghost" style="margin-left:auto;padding:6px 14px;font-size:14px">📨 Отправить учителю</button><span id="sydone" style="display:none;color:var(--ok);font-weight:700">✓ Отправлено</span></div>
-<div id="tcom" style="display:none;max-width:820px;margin:8px auto 0;background:#fff6e0;border:1px solid #f5d79e;border-radius:10px;padding:10px 14px;font-size:14px;white-space:pre-wrap"><b>💬 Комментарий учителя:</b><div id="tcomt"></div></div>
+<a href="../index.html" style="color:var(--or);text-decoration:none;font-weight:700">← Мої уроки</a><a href="grammar-gerund-infinitive.html" target="_blank" style="color:var(--to);text-decoration:none;font-weight:700">📖 Таблиця</a><span id="syst" style="color:var(--muted)">Завантаження…</span>
+<button id="sysend" class="ghost" style="margin-left:auto;padding:6px 14px;font-size:14px">📨 Надіслати вчителю</button><span id="sydone" style="display:none;color:var(--ok);font-weight:700">✓ Надіслано</span></div>
+<div id="tcom" style="display:none;max-width:820px;margin:8px auto 0;background:#fff6e0;border:1px solid #f5d79e;border-radius:10px;padding:10px 14px;font-size:14px;white-space:pre-wrap"><b>💬 Коментар вчителя:</b><div id="tcomt"></div></div>
 </header>
 
 <main>
   <!-- CHEAT -->
   <section class="view on" id="cheat">
     <div class="card">
-      <p class="hint">Перед тренировкой: что ставим после какого глагола. Каждый правильный ответ дальше = +1 karma.</p>
+      <p class="hint">Перед тренуванням: що ставимо після якого дієслова. Кожна правильна відповідь далі = +1 karma.</p>
       <div class="cols" id="cols"></div>
       <div class="trap">
-        <b>⚠️ Ловушки:</b><br>
-        <b>like / love / prefer</b> + doing, но <b>would like / would love / would prefer</b> + to do<br>
-        <b>stop doing</b> = перестать делать · <b>stop to do</b> = остановиться, <i>чтобы</i> сделать<br>
-        <b>make / let / help</b> + кого-то + глагол без to: <i>I will make you cry</i>
+        <b>⚠️ Пастки:</b><br>
+        <b>like / love / prefer</b> + doing, але <b>would like / would love / would prefer</b> + to do<br>
+        <b>stop doing</b> = перестати робити · <b>stop to do</b> = зупинитися, <i>щоб</i> зробити<br>
+        <b>make / let / help</b> + когось + дієслово без to: <i>I will make you cry</i>
       </div>
     </div>
   </section>
@@ -135,14 +135,14 @@
 
   <!-- POSTS -->
   <section class="view" id="posts">
-    <p class="hint">Выбери правильную форму в каждом пропуске и нажми «Проверить». Глагол-подсказка выделен жёлтым.</p>
+    <p class="hint">Обери правильну форму в кожному пропуску й натисни «Перевірити». Дієслово-підказку виділено жовтим.</p>
     <div class="dots" id="dots"></div>
     <div id="postBox"></div>
   </section>
 
   <!-- COMMENTS -->
   <section class="view" id="comments">
-    <p class="hint">Комментаторы на Reddit пишут быстро и с ошибками. Решай: всё правильно или есть ошибка?</p>
+    <p class="hint">Коментатори на Reddit пишуть швидко й з помилками. Вирішуй: усе правильно чи є помилка?</p>
     <div id="cmBox"></div>
   </section>
 </main>
@@ -155,18 +155,18 @@ const BOTH = ['like','love','hate','prefer','start','continue'];
 const LABEL = {to:'+ to do', ing:'+ doing', bare:'+ do (без to)'};
 
 const EXTRA = {
-  'stop':'stop doing = перестать. stop to do = остановиться, ЧТОБЫ сделать. Она не остановилась поболтать — она объявила бойкот 😅',
-  'would like':'would + like/love/prefer → всегда to!',
-  'would love':'would + like/love/prefer → всегда to!',
-  'would prefer':'would + like/love/prefer → всегда to!',
-  'make':'make/let/help + кого-то + глагол БЕЗ to (как в «I will make you cry»).',
-  'let':'make/let/help + кого-то + глагол БЕЗ to (как в «I will let you cry»).',
-  'help':'make/let/help + кого-то + глагол БЕЗ to.',
+  'stop':'stop doing = перестати. stop to do = зупинитися, ЩОБ зробити. Вона не зупинилася потеревенити — вона оголосила бойкот 😅',
+  'would like':'would + like/love/prefer → завжди to!',
+  'would love':'would + like/love/prefer → завжди to!',
+  'would prefer':'would + like/love/prefer → завжди to!',
+  'make':'make/let/help + когось + дієслово БЕЗ to (як у «I will make you cry»).',
+  'let':'make/let/help + когось + дієслово БЕЗ to (як у «I will let you cry»).',
+  'help':'make/let/help + когось + дієслово БЕЗ to.',
   'be able':'be able → to (isn\'t able to find).',
-  'expect':'expect + кого-то + to do.',
-  'ask':'ask + кого-то + to do.',
-  'like':'like без would → doing. А вот would like → to do!',
-  'prefer':'prefer без would → doing. А вот would prefer → to do!'
+  'expect':'expect + когось + to do.',
+  'ask':'ask + когось + to do.',
+  'like':'like без would → doing. А от would like → to do!',
+  'prefer':'prefer без would → doing. А от would prefer → to do!'
 };
 
 const POSTS = [
@@ -208,12 +208,12 @@ const COMMENTS = [
  {u:'justice_for_OP', a:'🧑', t:'NTA. He clearly enjoys to watch you suffer.', ok:false, fix:'enjoys <b>watching</b> — enjoy + doing'},
  {u:'promise_keeper', a:'🤝', t:'Your boyfriend promised to cook. A promise is a promise.', ok:true, fix:'promise + to do ✔'},
  {u:'fridge_expert', a:'🧈', t:"I can't stand listening to men explain where the fridge is.", ok:true, fix:"can't stand + doing ✔"},
- {u:'catlady_88', a:'🐈', t:"My husband made me to apologize to his mom's cat.", ok:false, fix:'made me <b>apologize</b> — после make без to'},
+ {u:'catlady_88', a:'🐈', t:"My husband made me to apologize to his mom's cat.", ok:false, fix:'made me <b>apologize</b> — після make без to'},
  {u:'skeptic_sam', a:'🤨', t:'I refuse believing he «forgot» his wallet.', ok:false, fix:'refuse <b>to believe</b> — refuse + to do'},
  {u:'bestie_mode', a:'💅', t:'Girl, I suggest to block him.', ok:false, fix:'suggest <b>blocking</b> — suggest + doing'},
  {u:'therapist_irl', a:'🛋️', t:'He seems to think you are his mom.', ok:true, fix:'seem + to do ✔'},
  {u:'popcorn_ready', a:'🍿', t:'I would love seeing his face when you leave.', ok:false, fix:'would love <b>to see</b> — would + love → to do'},
- {u:'cold_hearted', a:'🥶', t:'Just let him to suffer with his man cold.', ok:false, fix:'let him <b>suffer</b> — после let без to'},
+ {u:'cold_hearted', a:'🥶', t:'Just let him to suffer with his man cold.', ok:false, fix:'let him <b>suffer</b> — після let без to'},
  {u:'adulting_101', a:'🧠', t:'Have you considered talking to him like an adult? Me neither.', ok:true, fix:'consider + doing ✔'},
  {u:'snack_police', a:'🚨', t:'She denied to steal the snacks. Classic.', ok:false, fix:'denied <b>stealing</b> — deny + doing'},
  {u:'broke_romantic', a:'🦞', t:"I can't afford to date anymore. Lobster prices are insane.", ok:true, fix:'afford + to do ✔'},
@@ -247,17 +247,17 @@ function startDrill(){dq=shuffle(ALL);dTotal=dq.length;dDone=0;dErr=0;dMissed=ne
 function renderDrill(){
   const box=document.getElementById('drillCard');
   if(!dq.length){
-    box.innerHTML=`<div class="big">🎉</div><h2>Все ${dTotal} глаголов разобраны!</h2>
-      <p class="sub">Ошибок: ${dErr}</p>
-      ${dMissed.size?`<p>Повтори эти: <b>${[...dMissed].join(', ')}</b></p>`:'<p>Без единой ошибки. Легенда r/grammar 👑</p>'}
-      <button class="main-btn" onclick="startDrill()">Ещё раз</button>`;
+    box.innerHTML=`<div class="big">🎉</div><h2>Усі ${dTotal} дієслів розібрано!</h2>
+      <p class="sub">Помилок: ${dErr}</p>
+      ${dMissed.size?`<p>Повтори ці: <b>${[...dMissed].join(', ')}</b></p>`:'<p>Без жодної помилки. Легенда r/grammar 👑</p>'}
+      <button class="main-btn" onclick="startDrill()">Ще раз</button>`;
     return;
   }
   const it=dq[0];
   box.innerHTML=`<div class="progress"><i style="width:${dDone/dTotal*100}%"></i></div>
-    <div class="sub">Осталось: ${dq.length}</div>
+    <div class="sub">Залишилось: ${dq.length}</div>
     <div class="big">${it.v}${it.a==='bare'?' <span style="color:var(--muted);font-weight:400">smb</span>':''}</div>
-    <div class="sub">…и что дальше?</div>
+    <div class="sub">…і що далі?</div>
     <div class="btns">
       <button class="btn to" data-a="to">to do</button>
       <button class="btn ing" data-a="ing">doing</button>
@@ -274,7 +274,7 @@ function answerDrill(a){
     dq.shift();dDone++;addKarma(1);
     setTimeout(renderDrill, ex?1700:700);
   }else{
-    fb.className='fb bad';fb.innerHTML='✘ '+it.v+' '+LABEL[it.a]+ex+'<br><span style="font-weight:400;color:var(--muted)">Этот глагол вернётся в конце 😉</span>';
+    fb.className='fb bad';fb.innerHTML='✘ '+it.v+' '+LABEL[it.a]+ex+'<br><span style="font-weight:400;color:var(--muted)">Це дієслово повернеться в кінці 😉</span>';
     dErr++;dMissed.add(it.v);dq.push(dq.shift());
     setTimeout(renderDrill,2200);
   }
@@ -301,20 +301,20 @@ function renderPost(){
        <div class="meta"><b>r/${p.sub}</b> · Posted by u/${p.user}</div>
        <h2>${p.title}</h2>
        <div class="body">${html}</div>
-       <div class="row"><button class="main-btn" id="chk">Проверить</button>
+       <div class="row"><button class="main-btn" id="chk">Перевірити</button>
          <span class="result" id="res"></span></div>
        <div class="notes" id="notes"></div>
        <div class="comment" id="top"><div class="meta"><b>u/${p.top.u}</b> · Top comment · ⬆ ${Math.floor(Math.random()*8+2)}.${Math.floor(Math.random()*9)}k</div>${p.top.t}</div>
        <div class="row" id="navrow" style="display:none">
-         ${cur<POSTS.length-1?'<button class="main-btn" onclick="goPost(cur+1)">Следующий пост →</button>':'<span class="result">🏁 Это был последний пост! Загляни в «Комментарии».</span>'}
-         <button class="ghost" onclick="renderPost()">Пройти заново</button>
+         ${cur<POSTS.length-1?'<button class="main-btn" onclick="goPost(cur+1)">Наступний пост →</button>':'<span class="result">🏁 Це був останній пост! Зазирни в «Коментарі».</span>'}
+         <button class="ghost" onclick="renderPost()">Пройти знову</button>
        </div>
      </div></div></div>`;
   document.getElementById('chk').onclick=()=>checkPost(gaps);
 }
 function checkPost(gaps){
   const sels=[...document.querySelectorAll('#postBox select')];
-  if(sels.some(s=>!s.value)){document.getElementById('res').textContent='Заполни все пропуски 🙂';return;}
+  if(sels.some(s=>!s.value)){document.getElementById('res').textContent='Заповни всі пропуски 🙂';return;}
   let ok=0; const notes=[];
   sels.forEach((s,i)=>{
     const g=gaps[i]; s.disabled=true;
@@ -322,7 +322,7 @@ function checkPost(gaps){
     if(s.value===g.ans){s.className='ok';ok++;}
     else if(g.ans==='ing' && BOTH.includes(g.trig) && s.value==='to'){
       s.className='meh';ok++;
-      notes.push(`<div class="note meh">🟡 <b>${g.trig}</b> + to ${g.base} — тоже возможно, но по нашей таблице учим <b>${g.trig} + ${g.ing}</b>.</div>`);
+      notes.push(`<div class="note meh">🟡 <b>${g.trig}</b> + to ${g.base} — теж можливо, але за нашою таблицею вчимо <b>${g.trig} + ${g.ing}</b>.</div>`);
     } else {
       s.className='bad';
       notes.push(`<div class="note bad">✘ <b>${g.trig}</b> ${LABEL[g.ans]} → <b>${ansText}</b>${EXTRA[g.trig]?'<br>'+EXTRA[g.trig]:''}</div>`);
@@ -330,7 +330,7 @@ function checkPost(gaps){
   });
   addKarma(ok);
   const n=document.getElementById('notes'); n.innerHTML=notes.join(''); n.style.display=notes.length?'block':'none';
-  document.getElementById('res').textContent = `${ok} / ${gaps.length}` + (ok===gaps.length?' — идеально! 🔥':'');
+  document.getElementById('res').textContent = `${ok} / ${gaps.length}` + (ok===gaps.length?' — ідеально! 🔥':'');
   document.getElementById('chk').style.display='none';
   document.getElementById('top').style.display='block';
   document.getElementById('navrow').style.display='flex';
@@ -344,29 +344,29 @@ function renderCm(){
   const box=document.getElementById('cmBox');
   if(ci>=COMMENTS.length){
     box.innerHTML=`<div class="card done-box"><div class="big">💬</div><h2>${cOk} / ${COMMENTS.length}</h2>
-      <p class="sub">${cOk>=14?'Ты официальный грамматический модератор Reddit 🛡️':cOk>=10?'Неплохо! Ещё кружок — и бан для всех ошибок 😎':'Загляни в шпаргалку и попробуй ещё раз 💪'}</p>
-      <button class="main-btn" onclick="ci=0;cOk=0;renderCm()">Ещё раз</button></div>`;
+      <p class="sub">${cOk>=14?'Ти офіційна граматична модераторка Reddit 🛡️':cOk>=10?'Непогано! Ще коло — і бан для всіх помилок 😎':'Зазирни в шпаргалку й спробуй ще раз 💪'}</p>
+      <button class="main-btn" onclick="ci=0;cOk=0;renderCm()">Ще раз</button></div>`;
     return;
   }
   const c=COMMENTS[ci];
   box.innerHTML=`<div class="card">
-    <div class="sub" style="margin-bottom:10px">Комментарий ${ci+1} из ${COMMENTS.length}</div>
+    <div class="sub" style="margin-bottom:10px">Коментар ${ci+1} з ${COMMENTS.length}</div>
     <div class="cm"><div class="ava">${c.a}</div><div style="flex:1">
       <div class="meta"><b>u/${c.u}</b> · ${Math.floor(Math.random()*23)+1}h</div>
       <div class="cm-text">${c.t}</div>
       <div class="cm-actions">
-        <button class="cm-btn" data-x="1">✅ Всё правильно</button>
-        <button class="cm-btn" data-x="0">❌ Есть ошибка</button>
+        <button class="cm-btn" data-x="1">✅ Усе правильно</button>
+        <button class="cm-btn" data-x="0">❌ Є помилка</button>
       </div>
       <div class="cm-fb" id="cmfb"></div>
-      <div class="row" id="cmnext" style="display:none"><button class="main-btn">Дальше →</button></div>
+      <div class="row" id="cmnext" style="display:none"><button class="main-btn">Далі →</button></div>
     </div></div></div>`;
   box.querySelectorAll('.cm-btn').forEach(b=>b.onclick=()=>{
     box.querySelectorAll('.cm-btn').forEach(x=>x.disabled=true);
     const right = (b.dataset.x==='1')===c.ok;
     const fb=document.getElementById('cmfb');
     fb.className='cm-fb '+(right?'ok':'bad');
-    fb.innerHTML=(right?'✔ Верно! ':'✘ Не совсем. ')+(c.ok?'Тут всё правильно: ':'Правильно: ')+c.fix;
+    fb.innerHTML=(right?'✔ Правильно! ':'✘ Не зовсім. ')+(c.ok?'Тут усе правильно: ':'Правильна відповідь: ')+c.fix;
     if(right){cOk++;addKarma(1);}
     const nx=document.getElementById('cmnext'); nx.style.display='flex';
     nx.querySelector('button').onclick=()=>{ci++;renderCm();};
@@ -385,14 +385,14 @@ function state(){return{karma:karma,postDone:postDone,postRes:postRes,commentsDo
 function scores(){const posts=Object.values(postRes);const ok=posts.reduce((a,p)=>a+p.ok,0),tot=posts.reduce((a,p)=>a+p.total,0);
  return{posts:posts.length+"/"+POSTS.length,posts_score:ok+"/"+tot,comments:Math.min(ci,COMMENTS.length)+"/"+COMMENTS.length,comments_ok:cOk,karma:karma,drill_errors:drillBest?drillBest.errors:null}}
 function local(){try{localStorage.setItem("ge:"+LESSON+":"+(CODE||"preview"),JSON.stringify(state()))}catch(e){}}
-async function save(){if(!ready)return;local();if(!CODE){st("Предпросмотр — результаты сохраняются только на этом устройстве.");return}
- try{await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:state(),p_score:scores(),p_submitted:submitted});st("Сохранено ✓ "+new Date().toLocaleTimeString().slice(0,5),"var(--ok)")}
- catch(e){st("Нет интернета — результаты сохранены на этом устройстве.","var(--bad)")}}
+async function save(){if(!ready)return;local();if(!CODE){st("Попередній перегляд — результати зберігаються лише на цьому пристрої.");return}
+ try{await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:state(),p_score:scores(),p_submitted:submitted});st("Збережено ✓ "+new Date().toLocaleTimeString().slice(0,5),"var(--ok)")}
+ catch(e){st("Немає інтернету — результати збережено на цьому пристрої.","var(--bad)")}}
 function later(){clearTimeout(timer);timer=setTimeout(save,900)}
 /* hooks */
 const _check=checkPost;checkPost=function(gaps){_check(gaps);const sels=[...document.querySelectorAll('#postBox select')];if(sels.some(x=>!x.disabled))return;
  const ok=sels.filter(x=>x.classList.contains('ok')||x.classList.contains('meh')).length;postRes[cur]={ok:ok,total:gaps.length,answers:sels.map(x=>x.value)};later()};
-const _render=renderPost;renderPost=function(){_render();const r=postRes[cur];if(r){const e=$('res');if(e)e.textContent="Прошлый результат: "+r.ok+" / "+r.total}};
+const _render=renderPost;renderPost=function(){_render();const r=postRes[cur];if(r){const e=$('res');if(e)e.textContent="Попередній результат: "+r.ok+" / "+r.total}};
 const _ans=answerDrill;answerDrill=function(a){_ans(a);if(!dq.length){drillBest={errors:dErr,missed:[...dMissed]};}later()};
 document.addEventListener("click",e=>{if(e.target.closest("#cmBox"))later()},true);
 $("sysend").onclick=async()=>{submitted=true;await save();$("sydone").style.display="inline";$("sysend").style.display="none"};
@@ -402,7 +402,7 @@ $("sysend").onclick=async()=>{submitted=true;await save();$("sydone").style.disp
  if(a){addKarma((a.karma||0)-karma);Object.assign(postDone,a.postDone||{});Object.assign(postRes,a.postRes||{});drillBest=a.drill||null;
   if(a.commentsDone){ci=a.commentsDone;cOk=a.commentsOk||0;renderCm()}renderDots();renderPost()}
  if(submitted){$("sydone").style.display="inline";$("sysend").style.display="none"}
- ready=true;st(CODE?(a?"С возвращением! Твои результаты загружены.":"Результаты сохраняются автоматически."):"Предпросмотр — результаты сохраняются только на этом устройстве.",CODE?"var(--ok)":"")})();
+ ready=true;st(CODE?(a?"З поверненням! Твої результати завантажено.":"Результати зберігаються автоматично."):"Попередній перегляд — результати зберігаються лише на цьому пристрої.",CODE?"var(--ok)":"")})();
 })();
 </script>
 </body>
