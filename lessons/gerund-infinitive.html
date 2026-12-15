@@ -106,6 +106,7 @@
     <button data-v="drill">⚡ Швидке сортування</button>
     <button data-v="posts">🔥 Reddit-драми</button>
     <button data-v="comments">💬 Коментарі</button>
+    <button data-v="lesson">🐶 Урок 8 грудня</button>
   </nav>
 <div id="syncbar" style="max-width:820px;margin:0 auto;padding:6px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px">
 <a href="../index.html" style="color:var(--or);text-decoration:none;font-weight:700">← Мої уроки</a><a href="grammar-gerund-infinitive.html" target="_blank" style="color:var(--to);text-decoration:none;font-weight:700">📖 Таблиця</a><span id="syst" style="color:var(--muted)">Завантаження…</span>
@@ -145,10 +146,27 @@
     <p class="hint">Коментатори на Reddit пишуть швидко й з помилками. Вирішуй: усе правильно чи є помилка?</p>
     <div id="cmBox"></div>
   </section>
+
+  <!-- OUR LESSON 8 DEC -->
+  <section class="view" id="lesson">
+    <p class="hint">Це твої речення з нашого уроку 8 грудня: цуценя, курс італійської, як попросити підвезти. Обери форму й натисни «Перевірити».</p>
+    <div id="ownBox"></div>
+    <div class="card">
+      <h2 style="margin-top:0">🗣️ Говоримо з учителькою</h2>
+      <p class="hint">Відповідай 3–4 реченнями. Використай дієслова з поста: decide to · hope to · plan to · want to · need to · ask someone to · suggest + -ing · help someone do.</p>
+      <ol style="line-height:1.7">
+        <li><b>Your puppy.</b> What did you decide? What do you hope to see at the breeder’s? When is the puppy due?</li>
+        <li><b>The train.</b> Your train arrives at six and you have two heavy bags. Ask a friend with a car for help and say exactly where to meet. <i>Could you give me a lift? · Could you pick me up from the station?</i></li>
+        <li><b>Advice.</b> A new student is worried about an exam. Give her one piece of advice. <i>You need to stay calm. · I suggest breathing slowly. · It will calm you down.</i></li>
+        <li><b>Italian.</b> What are you going to do this winter? Why do you want to learn Italian?</li>
+      </ol>
+      <div class="trap"><b>📖 Слова з уроку:</b> go for it · give birth · the puppies are due in February · a dog breeder · talk someone down (to …) · take a course · give someone a lift · pick someone up · set up (the Wi-Fi, a home office) · next door · neighbours · a piece of advice · My keys are missing. · look for · Look over there, on the desk.</div>
+    </div>
+  </section>
 </main>
 
 <script>
-const TO = ['afford','ask','agree','appear','arrange','attempt','be able','choose','decide','expect','fail','hope','happen','intend','learn','manage','offer','plan','prepare','pretend','promise','refuse','seem','want','wish','would like','would love','would prefer','demand'];
+const TO = ['afford','ask','agree','appear','arrange','attempt','be able','choose','decide','expect','fail','hope','happen','intend','learn','manage','offer','plan','prepare','pretend','promise','refuse','seem','want','wish','would like','would love','would prefer','demand','need'];
 const ING = ['admit','appreciate','avoid',"can't help",'consider','continue','deny',"can't stand",'delay','dislike','enjoy','feel like','finish','imagine','involve','mind','miss','practice','suggest','like','love','prefer','hate','detest','start','stop','fancy'];
 const BARE = ['make','let','help'];
 const BOTH = ['like','love','hate','prefer','start','continue'];
@@ -166,7 +184,9 @@ const EXTRA = {
   'expect':'expect + когось + to do.',
   'ask':'ask + когось + to do.',
   'like':'like без would → doing. А от would like → to do!',
-  'prefer':'prefer без would → doing. А от would prefer → to do!'
+  'prefer':'prefer без would → doing. А от would prefer → to do!',
+  'need':'need + to do: You need to stay calm. (А «I need your help» – без дієслова.)',
+  'suggest':'suggest + doing: I suggest breathing slowly.'
 };
 
 const POSTS = [
@@ -373,6 +393,40 @@ function renderCm(){
   });
 }
 renderCm();
+
+const OWN = {sub:'MyWeekInEnglish', user:'maria_and_the_puppy', ups:'1.2k',
+  title:'My week: a puppy, an Italian course and two heavy bags',
+  text:"Big news: we **decided** {get|getting|to|decide} a puppy – a toy poodle! We just went for it. **Would** I **like** {have|having|to|would like} a boy or a girl? I don't know yet. The puppies are due in February, and we **hope** {meet|meeting|to|hope} the breeder and the puppies soon. The price was very high, so I **offered** {pay|paying|to|offer} less – I talked her down! Three weeks after the visit we **plan** {go|going|to|plan} back and take our puppy home. This winter I also **want** {take|taking|to|want} an Italian course, because I really **enjoy** {learn|learning|ing|enjoy} languages. My teacher **made** me {repeat|repeating|bare|make} «I'm going to take a course» three times 😄 Last week my train arrived at six and I had two heavy bags, so I **asked** a friend {pick|picking|to|ask} me up from the station. And a new student in my class was worried about her exam. «You **need** {stay|staying|to|need} calm,» I said. I **suggested** {breathe|breathing|ing|suggest} slowly – it **helps** you {calm|calming|bare|help} down.",
+  top:{u:'puppy_fan_2026', t:'A toy poodle AND Italian? Brava! 🐶🇮🇹'}};
+let ownRes=null;
+function renderOwn(){
+  const p=OWN; const gaps=[];
+  let html=p.text.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\{([^}]+)\}/g,(m,inner)=>{
+    const [base,ing,ans,trig]=inner.split('|'); const i=gaps.length; gaps.push({base,ing,ans,trig});
+    return `<select data-i="${i}"><option value="">(${base}) ▾</option><option value="to">to ${base}</option><option value="ing">${ing}</option><option value="bare">${base}</option></select>`;});
+  document.getElementById('ownBox').innerHTML=`<div class="card"><div class="post"><div class="vote"><span class="arr">⬆</span>${p.ups}<span>⬇</span></div>
+    <div style="flex:1;min-width:0"><div class="meta"><b>r/${p.sub}</b> · Posted by u/${p.user}</div><h2>${p.title}</h2><div class="body">${html}</div>
+    <div class="row"><button class="main-btn" id="ownChk">Перевірити</button><span class="result" id="ownRes"></span></div><div class="notes" id="ownNotes"></div>
+    <div class="comment" id="ownTop"><div class="meta"><b>u/${p.top.u}</b> · Top comment</div>${p.top.t}</div>
+    <div class="row" id="ownNav" style="display:none"><button class="ghost" onclick="renderOwn()">Пройти знову</button></div></div></div></div>`;
+  document.getElementById('ownChk').onclick=()=>checkOwn(gaps);
+  if(ownRes){document.getElementById('ownRes').textContent='Попередній результат: '+ownRes.ok+' / '+ownRes.total}
+}
+function checkOwn(gaps){
+  const sels=[...document.querySelectorAll('#ownBox select')];
+  if(sels.some(s=>!s.value)){document.getElementById('ownRes').textContent='Заповни всі пропуски 🙂';return;}
+  let ok=0; const notes=[];
+  sels.forEach((s,i)=>{const g=gaps[i]; s.disabled=true; const ansText=g.ans==='to'?'to '+g.base:g.ans==='ing'?g.ing:g.base;
+    if(s.value===g.ans){s.className='ok';ok++;}
+    else{s.className='bad';notes.push(`<div class="note bad">✘ <b>${g.trig}</b> ${LABEL[g.ans]} → <b>${ansText}</b>${EXTRA[g.trig]?'<br>'+EXTRA[g.trig]:''}</div>`);}});
+  addKarma(ok);
+  const n=document.getElementById('ownNotes'); n.innerHTML=notes.join(''); n.style.display=notes.length?'block':'none';
+  document.getElementById('ownRes').textContent=`${ok} / ${gaps.length}`+(ok===gaps.length?' — ідеально! 🔥':'');
+  document.getElementById('ownChk').style.display='none'; document.getElementById('ownTop').style.display='block'; document.getElementById('ownNav').style.display='flex';
+  ownRes={ok:ok,total:gaps.length,answers:sels.map(x=>x.value)};
+  if(window.ownSaved)window.ownSaved();
+}
+renderOwn();
 </script>
 <script>
 (()=>{
@@ -381,9 +435,9 @@ const LESSON="GE B1 Gerund vs Infinitive: Reddit Drama",CODE="b7c2101897d49e6c8b
 const rpc=(f,b)=>fetch(SB_URL+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null});
 let ready=false,submitted=false,timer=null;const postRes={};let drillBest=null;
 function st(t,c){$("syst").textContent=t;$("syst").style.color=c||"var(--muted)"}
-function state(){return{karma:karma,postDone:postDone,postRes:postRes,commentsDone:ci,commentsOk:cOk,drill:drillBest}}
+function state(){return{karma:karma,postDone:postDone,postRes:postRes,commentsDone:ci,commentsOk:cOk,drill:drillBest,own:ownRes}}
 function scores(){const posts=Object.values(postRes);const ok=posts.reduce((a,p)=>a+p.ok,0),tot=posts.reduce((a,p)=>a+p.total,0);
- return{posts:posts.length+"/"+POSTS.length,posts_score:ok+"/"+tot,comments:Math.min(ci,COMMENTS.length)+"/"+COMMENTS.length,comments_ok:cOk,karma:karma,drill_errors:drillBest?drillBest.errors:null}}
+ return{posts:posts.length+"/"+POSTS.length,posts_score:ok+"/"+tot,comments:Math.min(ci,COMMENTS.length)+"/"+COMMENTS.length,comments_ok:cOk,karma:karma,drill_errors:drillBest?drillBest.errors:null,lesson_8dec:ownRes?ownRes.ok+"/"+ownRes.total:null}}
 function local(){try{localStorage.setItem("ge:"+LESSON+":"+(CODE||"preview"),JSON.stringify(state()))}catch(e){}}
 async function save(){if(!ready)return;local();if(!CODE){st("Попередній перегляд — результати зберігаються лише на цьому пристрої.");return}
  try{await rpc("save_hw",{p_code:CODE,p_lesson:LESSON,p_answers:state(),p_score:scores(),p_submitted:submitted});st("Збережено ✓ "+new Date().toLocaleTimeString().slice(0,5),"var(--ok)")}
@@ -394,12 +448,12 @@ const _check=checkPost;checkPost=function(gaps){_check(gaps);const sels=[...docu
  const ok=sels.filter(x=>x.classList.contains('ok')||x.classList.contains('meh')).length;postRes[cur]={ok:ok,total:gaps.length,answers:sels.map(x=>x.value)};later()};
 const _render=renderPost;renderPost=function(){_render();const r=postRes[cur];if(r){const e=$('res');if(e)e.textContent="Попередній результат: "+r.ok+" / "+r.total}};
 const _ans=answerDrill;answerDrill=function(a){_ans(a);if(!dq.length){drillBest={errors:dErr,missed:[...dMissed]};}later()};
-document.addEventListener("click",e=>{if(e.target.closest("#cmBox"))later()},true);
+document.addEventListener("click",e=>{if(e.target.closest("#cmBox"))later()},true);window.ownSaved=later;
 $("sysend").onclick=async()=>{submitted=true;await save();$("sydone").style.display="inline";$("sysend").style.display="none"};
 (async()=>{let a=null;if(CODE){try{const r=await rpc("get_my_hw",{p_code:CODE,p_lesson:LESSON});const d=r&&r[0];
   if(d){if(d.answers&&Object.keys(d.answers).length)a=d.answers;submitted=!!d.submitted;if(d.teacher_comment){$("tcomt").textContent=d.teacher_comment;$("tcom").style.display="block"}}}catch(e){}}
  if(!a){try{a=JSON.parse(localStorage.getItem("ge:"+LESSON+":"+(CODE||"preview"))||"null")}catch(e){}}
- if(a){addKarma((a.karma||0)-karma);Object.assign(postDone,a.postDone||{});Object.assign(postRes,a.postRes||{});drillBest=a.drill||null;
+ if(a){addKarma((a.karma||0)-karma);Object.assign(postDone,a.postDone||{});Object.assign(postRes,a.postRes||{});drillBest=a.drill||null;if(a.own){ownRes=a.own;renderOwn()}
   if(a.commentsDone){ci=a.commentsDone;cOk=a.commentsOk||0;renderCm()}renderDots();renderPost()}
  if(submitted){$("sydone").style.display="inline";$("sysend").style.display="none"}
  ready=true;st(CODE?(a?"З поверненням! Твої результати завантажено.":"Результати зберігаються автоматично."):"Попередній перегляд — результати зберігаються лише на цьому пристрої.",CODE?"var(--ok)":"")})();
